@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Table</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #18243a;
+            --muted: #5e6c82;
+            --paper: #ffffff;
+            --page: #eef3f9;
+            --accent: #315c9b;
+            --line: #dce5f0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 36px 20px 56px;
+            background:
+                radial-gradient(circle at 12% 5%, rgba(104, 151, 218, 0.18), transparent 28rem),
+                var(--page);
+            color: var(--ink);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.65;
+        }
+
+        body > p {
+            max-width: 1040px;
+            margin: 0 auto 22px;
+            padding: 0 4px;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        table {
+            width: 100%;
+            max-width: 1040px;
+            margin: 0 auto;
+            border-collapse: separate;
+            border-spacing: 0;
+            overflow: hidden;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            box-shadow: 0 14px 38px rgba(31, 53, 82, 0.09);
+        }
+
+        td {
+            padding: 30px 34px;
+            vertical-align: top;
+            border: 0;
+            border-bottom: 1px solid var(--line);
+            text-align: left;
+        }
+
+        tr:last-child td {
+            border-bottom: 0;
+        }
+
+        td:first-child {
+            width: 205px;
+            min-width: 180px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, #e7effb, #f5f8fd 78%);
+            border-right: 1px solid var(--line);
+        }
+
+        td:first-child::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, #4779bd, #8eacd5);
+        }
+
+        td:first-child h1 {
+            position: sticky;
+            top: 22px;
+            display: inline-block;
+            margin: 0;
+            padding: 10px 13px;
+            color: #244a7c;
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid #d8e4f3;
+            border-radius: 11px;
+            box-shadow: 0 3px 10px rgba(35, 70, 115, 0.07);
+            font-size: 1.35rem;
+            font-weight: 700;
+            line-height: 1.25;
+            letter-spacing: -0.025em;
+        }
+
+        td:nth-child(2) h3 {
+            margin: 0 0 12px;
+            color: #244a7c;
+            font-size: 1.13rem;
+            line-height: 1.35;
+        }
+
+        td:nth-child(2) h4 {
+            margin: 22px 0 8px;
+            color: #263e5d;
+            font-size: 1rem;
+        }
+
+        ul {
+            margin: 0 0 20px;
+            padding-left: 1.35rem;
+        }
+
+        li {
+            padding-left: 3px;
+            margin: 5px 0;
+            color: #344258;
+        }
+
+        li::marker {
+            color: #6b91c4;
+        }
+
+        hr {
+            height: 1px;
+            margin: 24px 0;
+            border: 0;
+            background: var(--line);
+        }
+
+        sup {
+            line-height: 0;
+        }
+
+        @media (max-width: 680px) {
+            body {
+                padding: 18px 12px 32px;
+            }
+
+            table, tbody, tr, td {
+                display: block;
+                width: 100%;
+            }
+
+            table {
+                border-radius: 14px;
+            }
+
+            td {
+                padding: 20px;
+            }
+
+            td:first-child {
+                min-width: 0;
+                border-right: 0;
+                border-bottom: 1px solid var(--line);
+            }
+
+            td:first-child h1 {
+                position: static;
+                font-size: 1.25rem;
+            }
+
+            td:nth-child(2) {
+                padding-top: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="author">
+        <span class="label">PREPARED BY</span>
+        <strong>Ishan Panda</strong>
+        <span class="details">Division 5 · For Ms. Starling</span>
+    </div>
+
+    <style>
+        .author {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.78);
+            border-left: 3px solid #527DAF;
+            border-radius: 5px;
+            font-family: Arial, sans-serif;
+            width: fit-content;
+            margin: 0 auto;
+        }
+
+        .label {
+            font-size: 9px;
+            font-weight: bold;
+            letter-spacing: 1.2px;
+            color: #52677F;
+        }
+
+        .author strong {
+            font-size: 13px;
+            color: #253B55;
+        }
+
+        .details {
+            font-size: 11px;
+            color: #65758A;
+        }
+    </style>
+
+    <br>
+    <br>
+
+    <table>
+        <tr>
+            <td class="dark"><h1>Planets</h1></td>
+            <td>
+                <h3>Mercury</h3>
+                <ul>
+                    <li>Mercury is the closest planet to the Sun.</li>
+                    <li>A year on Mercury lasts just 88 Earth days.</li>
+                    <li>Despite being closest to the Sun, it isn't the hottest planet.</li>
+                    <li>Its surface is covered in craters.</li>
+                </ul>
+                <hr>
+                <h3>Venus</h3>
+                <ul>
+                    <li>Venus is the hottest planet in our Solar System.</li>
+                    <li>Its average surface temperature is around 465°C.</li>
+                    <li>One Venusian day is longer than its year.</li>
+                    <li>It rotates in the opposite direction to most planets.</li>
+                </ul>
+                <hr>
+                <h3>Earth</h3>
+                <ul>
+                    <li>Earth is the only planet currently known to support life.</li>
+                    <li>About 71% of its surface is covered by water.</li>
+                    <li>Earth is approximately 4.54 billion years old.</li>
+                    <li>It has one natural satellite: the Moon.</li>
+                </ul>
+                <hr>
+                <h3>Mars</h3>
+                <ul>
+                    <li>Mars is known as the Red Planet.</li>
+                    <li>It has the largest volcano in the Solar System: Olympus Mons.</li>
+                    <li>Mars has two moons: Phobos and Deimos.</li>
+                    <li>Scientists have discovered evidence that liquid water existed on its surface in the distant past.</li>
+                </ul>
+                <hr>
+                <h3>Jupiter</h3>
+                <ul>
+                    <li>Jupiter is the largest planet in the Solar System.</li>
+                    <li>Its Great Red Spot is a gigantic storm.</li>
+                    <li>Jupiter has a mass more than 300 times Earth's.</li>
+                    <li>One day lasts approximately 10 hours.</li>
+                </ul>
+                <hr>
+                <h3>Saturn</h3>
+                <ul>
+                    <li>Saturn is famous for its spectacular rings.</li>
+                    <li>Its rings are made mostly of ice particles, dust and rocky debris.</li>
+                    <li>Saturn is less dense than water.</li>
+                    <li>It has an enormous number of known moons.</li>
+                </ul>
+                <hr>
+                <h3>Uranus</h3>
+                <ul>
+                    <li>Uranus rotates almost on its side!</li>
+                    <li>Its blue-green colour comes from methane in its atmosphere.</li>
+                    <li>One Uranian year lasts approximately 84 Earth years.</li>
+                    <li>Its atmosphere can reach temperatures around -224°C.</li>
+                </ul>
+                <hr>
+                <h3>Neptune</h3>
+                <ul>
+                    <li>Neptune is the farthest planet from the Sun.</li>
+                    <li>Winds can reach around 2,100 km/h.</li>
+                    <li>One Neptune year lasts approximately 165 Earth years.</li>
+                    <li>Neptune was discovered mathematically before it was directly observed through a telescope.</li>
+                </ul>
+            </td>
+        </tr>
+
+        <tr>
+            <td class="dark"><h1>Sun</h1></td>
+            <td>
+                <h3>Basic Facts</h3>
+                <ul>
+                    <li>The Sun is a star. It is not a planet, even though it looks different from the stars we see at night.</li>
+                    <li>The Sun is approximately 4.6 billion years old.</li>
+                    <li>Its diameter is approximately 1.39 million kilometres.</li>
+                    <li>The Sun contains about 99.86% of the total mass of our Solar System.</li>
+                    <li>It is approximately 149.6 million kilometres from Earth.</li>
+                    <li>Sunlight takes approximately 8 minutes and 20 seconds to reach Earth.</li>
+                    <li>The Sun actually emits light across all visible colours. From space, it appears essentially white!</li>
+                </ul>
+                <hr>
+                <h3>Heat Of The Sun</h3>
+                <ul>
+                    <li>Its core tempature is approximately 15 million °C.</li>
+                    <li>Its surface tempature is approximately 5,500°C.</li>
+                    <li>The Sun's corona can reach over 1 million °C.</li>
+                </ul>
+                <hr>
+                <h3>Sun And Energy</h3>
+                <ul>
+                    <li>The Sun produces energy by combining hydrogen nuclei to form helium, this is called nuclear fusion.</li>
+                    <li>A tiny amount of mass is converted into enormous amounts of energy through Einstein's famous equation: E=mc<sup>2</sup></li>
+                    <li>The Sun converts approximately 600 million tonnes of hydrogen into helium every second.</li>
+                    <li>The Sun releases approximately 3.8&times;10<sup>26</sup> watts of power.</li>
+                </ul>
+                <hr>
+                <h3>Strange Things About The Sun</h3>
+                <ul>
+                    <li>The sun rotates; it takes approximately 25 days to rotate once near its equator, but about 35 days near its poles.</li>
+                    <li>The Sun occasionally releases enormous bursts of energy called solar flares.</li>
+                    <li>The Sun constantly releases a stream of charged particles into space.</li>
+                    <li>Particles from the Sun interact with Earth's magnetic field and atmosphere, helping produce auroras (Northern and Southern Lights).</li>
+                    <li>A total solar eclipse happens when the Moon passes between Earth and the Sun, temporarily blocking the Sun from our view.</li>
+                    <li>In approximately 5 billion years, it will run out of hydrogen fuel in its core and eventually become a red giant.</li>
+                </ul>
+                <hr>
+                <h3>Cool Facts</h3>
+                <ul>
+                    <li>Approximately 1.3 million Earth-sized spheres could fit inside the Sun by volume.</li>
+                    <li>NASA's Parker Solar Probe has flown through the Sun's corona. It became the first spacecraft to fly through the solar atmosphere.</li>
+                    <li>Sunspots are darker, cooler regions on the Sun's surface caused by concentrated magnetic fields. They are still incredibly hot!</li>
+                    <li>It's diameter is aproxomatly 109 times Earth's diameter.</li>
+                    <li>The Sun is not actually on fire, fire is a chemical reaction involving combustion. The Sun produces energy through nuclear fusion, which is a completely different process.</li>
+                </ul>
+            </td>
+        </tr>
+
+        <tr>
+            <td class="dark"><h1>Constellations</h1></td>
+            <td>
+                <h3>Constellations And What They Are</h3>
+                <ul>
+                    <li>A constellation is an officially recognised region of the sky containing stars and other celestial objects.</li>
+                    <li>Astronomers officially recognise 88 constellations covering the entire sky.</li>
+                    <li>Many constellations have been recognised by different ancient civilisations for thousands of years.</li>
+                    <li>The lines connecting stars in constellation diagrams aren't actually there! Humans imagine the connections.</li>
+                    <li>Two stars that appear next to each other in a constellation might actually be hundreds of light-years apart.</li>
+                </ul>
+                <hr>
+                <h3>Famous Constellations</h3>
+
+                <h4>Orion (The Hunter)</h4>
+                <ul>
+                    <li>One of the most recognisable constellations.</li>
+                    <li>Contains three stars forming Orion's Belt.</li>
+                    <li>Its brightest star is Rigel.</li>
+                    <li>Betelgeuse is a red supergiant star.</li>
+                </ul>
+                <h4>Ursa Major (The Great Bear)</h4>
+                <ul>
+                    <li>Contains the famous Big Dipper asterism.</li>
+                    <li>The Big Dipper is NOT a constellation itself!</li>
+                    <li>Its two pointer stars help locate Polaris, the North Star.</li>
+                </ul>
+                <h4>Ursa Minor (The Little Bear)</h4>
+                <ul>
+                    <li>Contains Polaris.</li>
+                    <li>Polaris is commonly called the North Star.</li>
+                    <li>It appears very close to the north celestial pole.</li>
+                </ul>
+                <h4>Scorpius (The Scorpion)</h4>
+                <ul>
+                    <li>Its pattern resembles a scorpion.</li>
+                    <li>Its brightest star is Antares.</li>
+                    <li>Antares is a red supergiant.</li>
+                </ul>
+                <h4>Cassiopeia (The Queen)</h4>
+                <ul>
+                    <li>Its five brightest stars form a distinctive W shape.</li>
+                    <li>It is named after a queen in Greek mythology.</li>
+                    <li>It is visible throughout much of the year in northern skies.</li>
+                </ul>
+                <hr>
+                <h3>Fun Facts</h3>
+                <ul>
+                    <li>Sirius, in Canis Major, is the brightest star in Earth's night sky (excluding the Sun).</li>
+                    <li>The Pleiades, mostly know as The Seven Sisters, is a beautiful star cluster. Despite its nickname, it contains hundreds of stars.</li>
+                    <li>Crux is one of the smallest of the 88 official constellations, which is called The Southern Cross. It is particularly useful for navigating the southern sky.</li>
+                    <li>The Andromeda Galaxy is located in the constellation Andromeda. It is approximately 2.5 million light-years away.</li>
+                    <li>Alpha Centauri, in Centaurus, is the closest star system to our Solar System.</li>
+                </ul>
+                <hr>
+                <h3>Constellations And Astronomy</h3>
+                <ul>
+                    <li>Over thousands of years, stars move relative to each other, slowly changing constellation patterns.</li>
+                    <li>There are 13 constellations along the ecliptic, including Ophiuchus, which is often left out of the traditional 12-sign zodiac.</li>
+                    <li>Sailors historically used stars and constellations to help navigate across oceans.</li>
+                    <li>Different constellations are easier to see during different seasons.</li>
+                    <li>City lights make it much harder to see faint stars and constellations, this is called light pollution.</li>
+                </ul>
+            </td>
+        </tr>
+
+        <tr>
+            <td class="dark"><h1>Moon</h1></td>
+            <td>
+                <h3>The Meaning Of A Moon</h3>
+                <ul>
+                    <li>A moon is a natural object that orbits a planet or dwarf planet. Moons are also called natural satelites.</li>
+                    <li>Earth has one natural moon, simply called the Moon.</li>
+                    <li>Several planets have dozens of moons!</li>
+                    <li>Some moons have atmospheres, while others have almost none.</li>
+                    <li>Moons range from tiny irregular rocks to objects larger than Mercury.</li>
+                </ul>
+                <hr>
+                <h3>The Most Fascinating Moons In Our Solar System</h3>
+                <h4>Europa (Jupiter)</h4>
+                <ul>
+                    <li>Europa is covered in a thick layer of ice.</li>
+                    <li>Scientists believe it has a gigantic salty ocean underneath its icy surface.</li>
+                    <li>That ocean might contain more liquid water than all of Earth's oceans combined!</li>
+                    <li>Scientists are interested in whether Europa could have conditions suitable for life.</li>
+                </ul>
+                <h4>Titan (Saturn)</h4>
+                <ul>
+                    <li>Titan is Saturn's largest moon.</li>
+                    <li>It has a thick atmosphere, mostly made of nitrogen.</li>
+                    <li>It has lakes, rivers and seas!</li>
+                    <li>However, these contain liquid methane and ethane rather than water.</li>
+                    <li>Its surface is incredibly cold, around -179°C.</li>
+                </ul>
+                <h4>Io (Jupiter)</h4>
+                <ul>
+                    <li>Io is the most volcanically active world known in the Solar System.</li>
+                    <li>It has hundreds of volcanoes.</li>
+                    <li>Some volcanoes shoot material high above its surface.</li>
+                    <li>Its volcanic activity is caused largely by Jupiter's enormous gravitational pull.</li>
+                </ul>
+                <h4>Ganymede (Jupiter)</h4>
+                <ul>
+                    <li>Ganymede is the largest moon in the Solar System.</li>
+                    <li>It's actually larger than Mercury!</li>
+                    <li>It has its own magnetic field.</li>
+                    <li>Scientists believe it has an underground ocean.</li>
+                </ul>
+                <h4>Enceladus (Saturn)</h4>
+                <ul>
+                    <li>Enceladus is covered in bright ice.</li>
+                    <li>It shoots enormous plumes of water vapour and ice particles into space.</li>
+                    <li>It has a global underground ocean.</li>
+                    <li>Scientists have detected organic compounds in material from its plumes.</li>
+                </ul>
+                <hr>
+                <h3>Mind Blowing Facts About Moons</h3>
+                <ul>
+                    <li>Triton, Neptune's largest moon, orbits in the opposite direction to Neptune's rotation. This is called a retrograde orbit.</li>
+                    <li>Mars has 2 tiny moons, their names are Phobos and Deimos. Both are much smaller than Earth's Moon.</li>
+                    <li>Callisto, one of Jupiter's moons, has an ancient surface covered in impact craters.</li>
+                    <li>Iapetus has one extremely dark hemisphere and one much brighter hemisphere.</li>
+                    <li>Pluto and its largest moon, Charon, orbit a shared point in space that lies outside Pluto. They're sometimes described as a double dwarf-planet system.</li>
+                </ul>
+                <hr>
+                <h3>Facts About Earth's Moon</h3>
+                <ul>
+                    <li>The Moon is approximately 384,400 km away from Earth on average.</li>
+                    <li>The Moon's surface gravity is about 1/6 of Earth's gravity.</li>
+                    <li>The Moon rotates once on its axis in approximately the same time it takes to orbit Earth, which is why we generally see the same side. This means that it is tidally locked.</li>
+                    <li>Lunar surface temperatures can range from around -173°C at night to 127°C in direct sunlight.</li>
+                    <li>The Moon doesn't have a global magnetic field like Earth does.</li>
+                    <li>Footprints left by Apollo astronauts can potentially remain preserved for millions of years because the Moon has no wind or rain to erase them.</li>
+                </ul>
+                <hr>
+                <h3>Extrodinary Moon Facts</h3>
+                <ul>
+                    <li>Saturn's moon Rhea has been investigated for a possible ring system, although the evidence remains uncertain.</li>
+                    <li>The Moon experiences seismic activity, called moonquakes.</li>
+                    <li>Europa and Enceladus are particularly interesting places to investigate.</li>
+                    <li>There are hundreds of known moons; the giant planets account for most of the known natural satellites in our Solar System.</li>
+                </ul>
+            </td>
+        </tr>
+
+        <tr>
+            <td class="dark"><h1>Universe</h1></td>
+            <td>
+                <h3>About The Universe</h3>
+                <ul>
+                    <li>The universe is approximately 13.8 billion years old.</li>
+                    <li>Its diameter is approximately 93 billion light-years.</li>
+                    <li>Its diameter is bigger than 13.8 billion light-years because space itself has been expanding while light has been travelling through it.</li>
+                    <li>The universe began expanding from an extremely hot, dense early state. It wasn't an explosion into pre-existing empty space. This event is called the Big Bang.</li>
+                    <li>The Big Bang didn't happen at one special location in space. The expansion happened everywhere.</li>
+                    <li>On sufficiently large scales, distant galaxies are generally moving away from one another because< of the universe expansion.</li>
+                </ul>
+                <hr>
+                <h3>Galaxies And Stars</h3>
+                <ul>
+                    <li>The observable universe contains enormous numbers of galaxies. Estimates depend on how faint and distant galaxies are counted.</li>
+                    <li>Earth is located in the Milky Way, a barred spiral galaxy.</li>
+                    <li>It is approximately 100,000 light-years across.</li>
+                    <li>The Andromeda Galaxy is approximately 2.5 million light-years away.</li>
+                    <li>The Milky Way and Andromeda are expected to interact and merge in several billion years.</li>
+                    <li>Some stars are so large that their diameters are thousands of times greater than the Sun's.</li>
+                    <li>Some stars live for billions of years, while massive stars can live for only millions of years.</li>
+                </ul>
+                <hr>
+                <h3>Black Holes And Others</h3>
+                <ul>
+                    <li>Black holes are considered as packs of highly condensed matter.</li>
+                    <li>These are regions of spacetime where gravity is so strong that nothing, not even light, can escape from inside the event horizon.</li>
+                    <li>Many large galaxies have enormous black holes at their centres. These ar mostly called supermassive black holes.</li>
+                    <li>The Milky Way contains a supermassive black hole called Sagittarius A*.</li>
+                    <li>Strong gravity affects the passage of time. A clock closer to a massive object ticks more slowly relative to a clock farther away.</li>
+                    <li>Neutron stars are incredibly dense remnants of massive stars that have exploded.</li>
+                    <li>Some neutron stars emit beams of radiation that sweep through space like cosmic lighthouses, called pulsars.</li>
+                </ul>
+                <hr>
+                <h3>The Mysterious Universe</h3>
+                <ul>
+                    <li>Scientists estimate that dark matter makes up approximately 27% of the universe's total mass-energy content. We cannot see it directly, but we can detect its gravitational effects.</li>
+                    <li>Approximately 68% of the universe's mass-energy content is attributed to dark energy, which is associated with the accelerating expansion of the universe.</li>
+                    <li>Everything made of ordinary atoms — stars, planets, people, and galaxies — accounts for only about 5% of the universe's mass-energy content.</li>
+                    <li>Scientists still don't know exactly what dark matter and dark energy are.</li>
+                    <li>Galaxies are arranged in enormous structures resembling a web, which is scientifically called the Cosmic Web, with vast empty regions called cosmic voids.</li>
+                </ul>
+                <hr>
+                <h3>Cool Facts About The Universe</h3>
+                <ul>
+                    <li>The cosmic microwave background is radiation left over from the early universe. It was released approximately 380,000 years after the Big Bang.</li>
+                    <li>When telescopes observe extremely distant galaxies, they see light that started travelling billions of years ago. They're effectively looking into the universe's past!</li>
+                    <li>Many elements in your body, including carbon, oxygen and iron, were created through processes involving stars and stellar explosions, which means you're essenciatly made of stardust!</li>
+                    <li>Cosmic voids can span hundreds of millions of light-years and contain far fewer galaxies than surrounding regions.</li>
+                    <li>We can't see the entire universe; we can only observe the region from which light has had enough time to reach us. The universe beyond that observable region could be vastly larger.</li>
+                    <li>Stars are still being born: huge clouds of gas and dust called nebulae can collapse under gravity and form new stars.</li>
+                </ul>
+            </td>
+        </tr>
+
+        <tr>
+            <td class="dark"><h1>Solar System</h1></td>
+            <td>
+                <h3>The Solar System's Structure</h3>
+                <ul>
+                    <li>Our Solar System formed approximately 4.6 billion years ago.</li>
+                    <li>The Sun contains approximately 99.86% of the Solar System's total mass.</li>
+                    <li>There are eight officially recognised planets.</li>
+                    <li>Mercury, Venus, Earth and Mars are terrestrial planets, meaning they have solid rocky surfaces.</li>
+                    <li>Jupiter and Saturn are gas giants, while Uranus and Neptune are ice giants.</li>
+                    <li>All eight planets orbit the Sun in approximately the same direction.</li>
+                    <li>Planetary orbits are generally elliptical rather than perfectly circular.</li>
+                </ul>
+                <hr>
+                <h3>Dwarf Planets And Other Objects</h3>
+                <ul>
+                    <li>Pluto was classified as the ninth planet until 2006, when it was reclassified as a dwarf planet because it doesn't use its gravity to clear other major objects, asteroids, and debris out of its orbital path.</li>
+                    <li>The five recognized dwarf planets are Ceres, Pluto, Haumea, Makemake and Eris.</li>
+                    <li>Ceres is located in the asteroid belt between Mars and Jupiter.</li>
+                    <li>Eris is one of the most massive known dwarf planets and is slightly smaller than Pluto in diameter.</li>
+                    <li>Millions of rocky objects orbit the Sun in the asteroid belt between Mars and Jupiter.</li>
+                    <li>Beyond Neptune lies a region containing many icy objects called the Kuiper Belt, including Pluto.</li>
+                    <li>Scientists hypothesise that an enormous spherical cloud, called the Oort Cloud, of icy objects surrounds the Solar System at extremely great distances. It hasn't been directly observed.</li>
+                </ul>
+                <hr>
+                <h3>Comets, Asteroids, and Meteors</h3>
+                <ul>
+                    <li>When a comet approaches the Sun, its ice releases gas and dust, creating glowing tails that point generally away from the Sun no matter what direction it is going in.</li>
+                    <li>Asteroids are rocky or metallic objects orbiting the Sun. Some are enormous, while others are only a few metres across.</li>
+                    <li>They're meteors: streaks of light produced when space debris enters Earth's atmosphere.</li>
+                    <li>If a space rock survives its journey through the atmosphere and reaches the ground, it's called a meteorite.</li>
+                </ul>
+                <hr>
+                <h3>Space Exploration Facts</h3>
+                <ul>
+                    <li>Launched in 1977, Voyager 1 is the most distant human-made spacecraft.</li>
+                    <li>Voyager 2 is the only spacecraft to have visited Uranus and Neptune up close.</li>
+                    <li>New Horizons flew past Pluto in 2015, giving us our first close-up views of its surface.</li>
+                    <li>The Parker Solar Probe has travelled through the Sun's corona.</li>
+                    <li>NASA's Juno spacecraft has been studying Jupiter since 2016.</li>
+                </ul>
+                <hr>
+                <h3>Mind Blowing Facts</h3>
+                <ul>
+                    <li>Saturn has a mysterious six-sided atmospheric pattern around its north pole.</li>
+                    <li>Voyager 1 photographed Earth from approximately 6 billion kilometres away in 1990. Earth appeared as a tiny pale-blue speck.</li>
+                    <li>Our entire Solar System orbits the centre of the Milky Way at approximately 220 km/s. One complete orbit takes approximately 225&ndash;250 million years, scientists sometimes call this a galactic year.</li>
+                </ul>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>
